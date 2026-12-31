@@ -1,0 +1,261 @@
+{
+  "mode": "Qwen3-0.6B",
+  "trace": [
+    {
+      "mcp": "group-calendar",
+      "version": "2025-11-25",
+      "tools": [
+        "add_event",
+        "free_slots"
+      ]
+    },
+    {
+      "mcp": "study-rooms",
+      "version": "2025-11-25",
+      "tools": [
+        "availability",
+        "release",
+        "reserve"
+      ]
+    },
+    {
+      "to": "calendar",
+      "tool": "free_slots",
+      "arguments": {},
+      "id": "demo-04"
+    },
+    {
+      "from": "calendar",
+      "result": {
+        "slots": [
+          "09:00",
+          "11:00",
+          "14:00"
+        ]
+      },
+      "id": "demo-04"
+    },
+    {
+      "agent": "calendar",
+      "policy": "Qwen3-0.6B",
+      "task": "Choose the earliest time from 09:00, 11:00, 14:00. Reply HH:MM only.",
+      "answer": "09:00",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 63,
+        "total_tokens": 73
+      }
+    },
+    {
+      "id": "demo-04",
+      "from": "calendar",
+      "to": "rooms",
+      "message": {
+        "kind": "proposal",
+        "slot": "09:00",
+        "size": 4
+      }
+    },
+    {
+      "to": "rooms",
+      "tool": "availability",
+      "arguments": {
+        "people": 4
+      },
+      "id": "demo-04"
+    },
+    {
+      "from": "rooms",
+      "result": {
+        "options": [
+          {
+            "room": "Cedar",
+            "seats": 4,
+            "slot": "11:00"
+          },
+          {
+            "room": "Maple",
+            "seats": 6,
+            "slot": "14:00"
+          },
+          {
+            "room": "Oak",
+            "seats": 8,
+            "slot": "11:00"
+          },
+          {
+            "room": "Oak",
+            "seats": 8,
+            "slot": "14:00"
+          }
+        ]
+      },
+      "id": "demo-04"
+    },
+    {
+      "id": "demo-04",
+      "from": "rooms",
+      "to": "calendar",
+      "message": {
+        "kind": "counter",
+        "alternatives": [
+          "11:00",
+          "14:00"
+        ]
+      }
+    },
+    {
+      "to": "calendar",
+      "tool": "free_slots",
+      "arguments": {},
+      "id": "demo-04"
+    },
+    {
+      "from": "calendar",
+      "result": {
+        "slots": [
+          "09:00",
+          "11:00",
+          "14:00"
+        ]
+      },
+      "id": "demo-04"
+    },
+    {
+      "agent": "calendar",
+      "policy": "Qwen3-0.6B",
+      "task": "Choose the earliest time from 11:00, 14:00. Reply HH:MM only.",
+      "answer": "11:00",
+      "usage": {
+        "completion_tokens": 10,
+        "prompt_tokens": 56,
+        "total_tokens": 66
+      }
+    },
+    {
+      "id": "demo-04",
+      "from": "calendar",
+      "to": "rooms",
+      "message": {
+        "kind": "proposal",
+        "slot": "11:00",
+        "size": 4
+      }
+    },
+    {
+      "to": "rooms",
+      "tool": "availability",
+      "arguments": {
+        "people": 4
+      },
+      "id": "demo-04"
+    },
+    {
+      "from": "rooms",
+      "result": {
+        "options": [
+          {
+            "room": "Cedar",
+            "seats": 4,
+            "slot": "11:00"
+          },
+          {
+            "room": "Maple",
+            "seats": 6,
+            "slot": "14:00"
+          },
+          {
+            "room": "Oak",
+            "seats": 8,
+            "slot": "11:00"
+          },
+          {
+            "room": "Oak",
+            "seats": 8,
+            "slot": "14:00"
+          }
+        ]
+      },
+      "id": "demo-04"
+    },
+    {
+      "agent": "rooms",
+      "policy": "Qwen3-0.6B",
+      "task": "For 4 people at 11:00, choose the smallest suitable room: Cedar (4 seats), Oak (8 seats). Reply with the room name only.",
+      "answer": "Cedar",
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 69,
+        "total_tokens": 76
+      }
+    },
+    {
+      "to": "rooms",
+      "tool": "reserve",
+      "arguments": {
+        "slot": "11:00",
+        "room": "Cedar",
+        "people": 4,
+        "request_id": "demo-04"
+      },
+      "id": "demo-04"
+    },
+    {
+      "from": "rooms",
+      "result": {
+        "ok": true,
+        "request_id": "demo-04",
+        "slot": "11:00",
+        "room": "Cedar",
+        "people": 4
+      },
+      "id": "demo-04"
+    },
+    {
+      "id": "demo-04",
+      "from": "rooms",
+      "to": "calendar",
+      "message": {
+        "kind": "booked",
+        "room": "Cedar",
+        "slot": "11:00"
+      }
+    },
+    {
+      "to": "calendar",
+      "tool": "add_event",
+      "arguments": {
+        "slot": "11:00",
+        "room": "Cedar",
+        "request_id": "demo-04"
+      },
+      "id": "demo-04"
+    },
+    {
+      "from": "calendar",
+      "result": {
+        "ok": true,
+        "request_id": "demo-04",
+        "slot": "11:00",
+        "room": "Cedar"
+      },
+      "id": "demo-04"
+    },
+    {
+      "id": "demo-04",
+      "from": "calendar",
+      "to": "rooms",
+      "message": {
+        "kind": "confirmed",
+        "slot": "11:00"
+      }
+    }
+  ],
+  "result": {
+    "status": "confirmed",
+    "id": "demo-04",
+    "slot": "11:00",
+    "room": "Cedar",
+    "people": 4
+  }
+}

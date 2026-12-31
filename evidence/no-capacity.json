@@ -1,0 +1,110 @@
+{
+  "mode": "rules",
+  "trace": [
+    {
+      "mcp": "group-calendar",
+      "version": "2025-11-25",
+      "tools": [
+        "add_event",
+        "free_slots"
+      ]
+    },
+    {
+      "mcp": "study-rooms",
+      "version": "2025-11-25",
+      "tools": [
+        "availability",
+        "release",
+        "reserve"
+      ]
+    },
+    {
+      "to": "calendar",
+      "tool": "free_slots",
+      "arguments": {},
+      "id": "demo-09"
+    },
+    {
+      "from": "calendar",
+      "result": {
+        "slots": [
+          "09:00",
+          "11:00",
+          "14:00"
+        ]
+      },
+      "id": "demo-09"
+    },
+    {
+      "agent": "calendar",
+      "policy": "rules",
+      "task": "Choose the earliest time from 09:00, 11:00, 14:00. Reply HH:MM only.",
+      "answer": "09:00",
+      "usage": {}
+    },
+    {
+      "id": "demo-09",
+      "from": "calendar",
+      "to": "rooms",
+      "message": {
+        "kind": "proposal",
+        "slot": "09:00",
+        "size": 9
+      }
+    },
+    {
+      "to": "rooms",
+      "tool": "availability",
+      "arguments": {
+        "people": 9
+      },
+      "id": "demo-09"
+    },
+    {
+      "from": "rooms",
+      "result": {
+        "options": []
+      },
+      "id": "demo-09"
+    },
+    {
+      "id": "demo-09",
+      "from": "rooms",
+      "to": "calendar",
+      "message": {
+        "kind": "counter",
+        "alternatives": []
+      }
+    },
+    {
+      "to": "calendar",
+      "tool": "free_slots",
+      "arguments": {},
+      "id": "demo-09"
+    },
+    {
+      "from": "calendar",
+      "result": {
+        "slots": [
+          "09:00",
+          "11:00",
+          "14:00"
+        ]
+      },
+      "id": "demo-09"
+    },
+    {
+      "id": "demo-09",
+      "from": "calendar",
+      "to": "rooms",
+      "message": {
+        "kind": "stop",
+        "reason": "no_common_slot"
+      }
+    }
+  ],
+  "result": {
+    "status": "unavailable",
+    "reason": "no_common_slot"
+  }
+}

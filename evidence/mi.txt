@@ -1,0 +1,19 @@
+$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+$ sh bin/micro-integrator.sh   # selected lines
+[2026-12-31 18:30:46,004]  INFO {API} - {api:StudyRoomAPI} Initializing API: StudyRoomAPI
+[2026-12-31 18:30:46,112]  INFO {PassThroughListeningIOReactorManager} - Pass-through HTTP Listener started on 0.0.0.0:8290
+[2026-12-31 18:30:46,309]  INFO {StartupFinalizer} - WSO2 Micro Integrator started in 4.08 seconds
+$ curl -i http://127.0.0.1:8290/study/health
+HTTP/1.1 200 OK
+activityid: fabe538d-20b3-443a-b2bc-449720bea0d6
+Accept: */*
+Access-Control-Allow-Origin: 
+Access-Control-Allow-Methods: GET
+Host: 127.0.0.1:8290
+Access-Control-Allow-Headers: 
+Content-Type: application/json; charset=UTF-8
+Date: Thu, 31 Dec 2026 15:30:47 GMT
+Transfer-Encoding: chunked
+
+{"service":"study-room","status":"ready"}

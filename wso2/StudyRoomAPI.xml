@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api xmlns="http://ws.apache.org/ns/synapse" name="StudyRoomAPI" context="/study">
+    <resource methods="GET" uri-template="/health">
+        <inSequence>
+            <payloadFactory media-type="json">
+                <format>{"service":"study-room","status":"ready"}</format>
+                <args/>
+            </payloadFactory>
+            <property name="messageType" scope="axis2" value="application/json"/>
+            <respond/>
+        </inSequence>
+    </resource>
+</api>

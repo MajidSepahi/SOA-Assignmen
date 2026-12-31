@@ -1,0 +1,14 @@
+test_no_capacity_no_writes (test_project.Integration.test_no_capacity_no_writes) ... ok
+test_retries_conflicts_and_release (test_project.Integration.test_retries_conflicts_and_release) ... ok
+test_two_servers_and_counterproposal (test_project.Integration.test_two_servers_and_counterproposal) ... ok
+test_compensate_explicit_calendar_rejection (test_project.Pipeline.test_compensate_explicit_calendar_rejection) ... ok
+test_invalid_envelope_and_unknown_route (test_project.Pipeline.test_invalid_envelope_and_unknown_route) ... ok
+test_model_cannot_invent_room (test_project.Pipeline.test_model_cannot_invent_room) ... ok
+test_reject_invalid_size_before_dispatch (test_project.Pipeline.test_reject_invalid_size_before_dispatch) ... ok
+test_timeout_goes_to_fault (test_project.Pipeline.test_timeout_goes_to_fault) ... ok
+test_translation_and_registry (test_project.Pipeline.test_translation_and_registry) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.206s
+
+OK

@@ -1,0 +1,12 @@
+.venv/
+venv/
+.env*
+__pycache__/
+*.pyc
+.pytest_cache/
+*.gguf
+*.zip
+*.pdf
+.DS_Store
+*.local.json
+!docs/ESB-notes.pdf

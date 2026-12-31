@@ -1,0 +1,29 @@
+{
+  "observed": "2026-12-31",
+  "repositories": [
+    {
+      "url": "https://api.github.com/repos/wso2/product-ei",
+      "stars": 401,
+      "forks": 287,
+      "archived": false
+    },
+    {
+      "url": "https://api.github.com/repos/wso2/product-integrator-mi",
+      "stars": 293,
+      "forks": 310,
+      "archived": false
+    },
+    {
+      "url": "https://api.github.com/repos/apache/synapse",
+      "stars": 86,
+      "forks": 67,
+      "archived": false
+    },
+    {
+      "url": "https://api.github.com/repos/mulesoft/mule",
+      "stars": 500,
+      "forks": 688,
+      "archived": true
+    }
+  ]
+}
